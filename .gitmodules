@@ -1,11 +1,11 @@
 [submodule "controller"]
 	path = controller
 	url = https://github.com/flslab/fls-cf-offboard-controller.git
-	branch = newtonian_tranlsation
+	branch = newtonian_translation
 [submodule "crazyflie-firmware"]
 	path = crazyflie-firmware
 	url = https://github.com/flslab/crazyflie-firmware.git
-	branch = newtonian_tranlsation
+	branch = newtonian_translation
 [submodule "log-visualizer"]
 	path = log-visualizer
 	url = https://github.com/flslab/fls-cf-log-visualizer.git
