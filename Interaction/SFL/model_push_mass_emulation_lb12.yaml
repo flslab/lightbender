@@ -1,0 +1,56 @@
+# KID push mass emulation with impulse-driven S-curve release.
+name: model_push_mass_emulation_lb12
+drones:
+  lb12:
+    target: [0.6, -0.8, 1.0, 0.0]
+    interaction: single
+Interaction:
+  action: translation
+  config:
+    behavior: level_coast
+    detection_method: model
+    duration: 60
+    grace_time: 0
+    record_potentiometer: false
+    vicon_source_metadata: true
+    level_coast:
+      push_mass_emulation: true
+      max_push_acceleration_m_s2: 2.0  # PosGen assistance during contact.
+      position_control:
+        max_offset_enabled: false  # PosGen inverts the position PID to request velocity.
+      coast_command_mode: scurve
+      estimator_switch_at: detect
+      grace_start: release
+      estimator_hover_xy: false
+      push_force_rendering:
+        max_force_n: 0.607
+        max_tilt_deg: 20.0
+        lateral_kp_s2: 2.0  # Keep transverse correction mild during inertial rendering.
+        lateral_kd_s: 1.0
+    wrench_interaction_profile: level_coast
+    wrench_interaction:
+      mass: 0.170  # Airframe mass used by KID and ZT.
+      force_estimator: specific_force
+      calibration_max_speed_m_s: 0.10
+      calibration_max_angular_rate_rad_s: 0.35
+      bias_calibration_timeout_s: 20.0
+      initial_contact_arming:
+        enabled: false
+      firmware_auto_brake:
+        terminal_shadow: true
+        stop_deceleration_m_s2: 3.6
+        impulse_stop:
+          endpoint_tracking: true
+          mass_kg: 0.089  # 0.089 selects PosGen. 0.356 selects ZT force rendering.
+#          mass_kg: 0.178  # 0.089 selects PosGen. 0.356 selects ZT force rendering.
+          friction_mu: 0.03  # Release only.
+          air_drag_kg_per_m: 0.50  # Release only.
+          max_distance_m: 1.2
+          boundary_margin_m: 0.20
+boundary_limits:
+  x_min: -1.5
+  x_max: 3
+  y_min: -1.5
+  y_max: 1.5
+  z_min: 0.3
+  z_max: 1.5
