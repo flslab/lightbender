@@ -80,6 +80,12 @@ Interaction:
         stop_deceleration_m_s2: 3.6  # Current paper firmware limit: <= 3.6 m/s^2.
         analytic_profile:
           tail_s: 1.2
+        impulse_stop:
+          endpoint_tracking: true
+          friction_mu: 0.03
+          air_drag_kg_per_m: 0.50
+          max_distance_m: 1.2
+          boundary_margin_m: 0.20
       force_estimator: specific_force  # specific_force: raw IMU; momentum: original model.
       specific_force:
         # LB12 body-frame vector from the center of mass to the IMU, in meters.
